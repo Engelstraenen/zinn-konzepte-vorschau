@@ -104,7 +104,7 @@ h2{font-size:clamp(36px,5vw,76px)}
 a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 @media (max-width:760px){
  .top{padding:18px 20px}.top nav{gap:12px}.top nav a{font-size:9.5px;letter-spacing:.12em}.wm{font-size:18px}
- .top nav a:nth-child(4){display:none}.top nav{gap:10px}
+ .top nav a:nth-child(4),.top nav a:nth-child(5){display:none}.top nav{gap:10px}
  .scrim.l,.ba .scrim{background:linear-gradient(0deg,rgba(14,14,15,.86) 0%,rgba(14,14,15,.55) 45%,rgba(14,14,15,.1) 75%)}
  .ov{top:auto;bottom:70px;transform:none;width:auto;right:20px}
  .chlist{display:none}
@@ -217,3 +217,33 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 @media (max-width:860px){.werk,.werk.solo,.gw2{grid-template-columns:1fr}.steps.big{grid-template-columns:1fr 1fr}.cmp{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){.steps.big li{opacity:1}}
 .steps.big li{display:block}
+
+/* Runde 5: Bildmarke, Techniken-Auswahl, Startbild */
+.wm{display:inline-flex;align-items:center;gap:14px}.wm .zm{height:50px;width:auto;display:block}
+.foot .wm{display:flex}
+.scene.hero .stage>.m{object-position:50% 50%}
+.tq-h{padding:clamp(120px,18vh,180px) clamp(20px,5vw,80px) 30px;max-width:1100px}
+.tq-h h1{font:400 clamp(40px,5.4vw,84px)/1.02 var(--ser);margin:16px 0 18px}
+.tq-h .lead{font:400 clamp(19px,1.6vw,24px)/1.45 var(--ser);max-width:46ch;color:#e4e0d8}
+.tq{padding:10px clamp(20px,5vw,80px) clamp(60px,9vh,110px)}
+.tq-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px;border-bottom:1px solid rgba(241,238,232,.14);padding-bottom:18px}
+.tq-tabs button{font:400 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:transparent;border:1px solid rgba(241,238,232,.22);padding:12px 16px;cursor:pointer;transition:background .25s,border-color .25s}
+.tq-tabs button b{color:var(--red);font-weight:500;margin-right:8px}
+.tq-tabs button:hover{border-color:var(--paper)}
+.tq-tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.tq-tabs button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.tq-p{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.tq-p[hidden]{display:none}
+.tq-img{position:relative;margin:0}.tq-img .m{width:100%;aspect-ratio:16/9;object-fit:cover;height:auto}
+.tq-img .ki{position:absolute;right:14px;bottom:14px;top:auto;left:auto}
+.tq-t h2{font:400 clamp(30px,3.2vw,50px)/1.05 var(--ser);margin:16px 0 20px}
+.tq-t dl{display:grid;gap:4px}.tq-t dt{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:14px}.tq-t dd{font-size:16px;line-height:1.55}
+.badge{display:inline-block;font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:8px 10px;border:1px solid}
+.badge.prog{color:var(--paper);border-color:var(--red);background:var(--red)}.badge.auf{color:var(--mute);border-color:rgba(241,238,232,.3)}
+.tq-a{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:26px}
+.btn{display:inline-block;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;background:var(--red);color:#fff;padding:15px 20px}
+.btn:hover{background:#b80b1f}
+.tq .src{margin-top:34px}
+@media (max-width:860px){.tq-p{grid-template-columns:1fr}.tq-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tq-tabs button{flex:0 0 auto}
+ .wm .zm{height:36px}.wm{gap:10px}
+ .scene.hero .stage>.m{object-position:40% 50%}}
