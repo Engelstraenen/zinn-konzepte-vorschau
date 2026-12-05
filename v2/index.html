@@ -1,0 +1,80 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Malerbetrieb Zinn · Konzept V2 klassisch-minimalistisch</title>
+<style>
+@font-face{font-family:"Oswald";src:url(../assets/fonts/oswald.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../assets/fonts/sourcesans.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#fbfaf6;--ink:#1f1d1a;--soft:#6b665e;--line:#dcd7cc;--red:#9f0819;--green:#154e33;--seal-font:"Inter",sans-serif;--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(24px,5vw,72px)}
+header{position:sticky;top:0;z-index:10;background:rgba(251,250,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo{font-family:"Fraunces",serif;font-weight:400;font-size:30px;letter-spacing:.14em;text-decoration:none;text-transform:uppercase;display:flex;flex-direction:column;line-height:1}
+.logo small{font-family:"Inter";font-size:10.5px;letter-spacing:.28em;color:var(--soft);margin-top:7px}
+nav{display:flex;gap:34px;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--soft);transition:color .2s}
+@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--ink)}}
+.seal{width:118px;height:118px;margin:9px 0 -31px;align-self:flex-start;filter:drop-shadow(0 4px 12px rgba(0,0,0,.12));position:relative;z-index:11}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center;min-height:calc(100svh - 96px - 120px);padding-top:56px;padding-bottom:40px}
+.kick{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--green);margin-bottom:26px}
+h1{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(42px,5.2vw,80px);line-height:1.04;letter-spacing:-.015em}
+h1 em{font-style:italic;font-weight:300;color:var(--red)}
+.lead{margin-top:28px;max-width:34ch;color:var(--soft);font-size:19px}
+.cta{margin-top:40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;padding:18px 30px;transition:transform .16s var(--ease-out),background .2s}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--green)}}
+.tel{font-size:15px;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--line)}
+.pic img{width:100%;aspect-ratio:1772/1181;object-fit:cover}
+.pic p{font-size:12.5px;color:var(--soft);margin-top:10px;letter-spacing:.04em}
+.list{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:20px}
+.list div{padding:26px 24px 30px 0;border-right:1px solid var(--line);padding-left:24px}
+.list div:first-child{padding-left:0}.list div:last-child{border-right:0}
+.list span{font-family:"Fraunces";font-size:15px;color:var(--red);display:block;margin-bottom:6px}
+.list b{font-family:"Fraunces",serif;font-weight:400;font-size:21px;line-height:1.25}
+.fade{animation:in .8s var(--ease-out) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fade.d2{animation-delay:.12s}.fade.d3{animation-delay:.24s}
+.end{padding:40px 0 60px;color:var(--soft);font-size:14px}
+@media (max-width:860px){
+ header .wrap{height:76px}.logo{font-size:23px}nav{display:none}.seal{width:92px;height:92px;margin:6px 0 -22px}
+ .hero{grid-template-columns:1fr;gap:34px;min-height:0;padding-top:46px}
+ h1{font-size:clamp(40px,11.5vw,58px)}.lead{font-size:17.5px}
+ .list{grid-template-columns:1fr 1fr}.list div{padding:20px 14px 22px 0;border-right:0;border-bottom:1px solid var(--line);padding-left:0}.list b{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+</style></head><body>
+<header><div class="wrap">
+ <a class="logo" href="#" aria-label="Malerbetrieb Zinn, Essen">Zinn<small>MALERBETRIEB · ESSEN</small></a>
+ <nav aria-label="Hauptmenü"><a href="#l">Leistungen</a><a href="#g">Geschichte</a><a href="#r">Referenzen</a><a href="#k">Kontakt</a></nav>
+ <svg class="seal " viewBox="0 0 200 200" role="img" aria-label="Essens ältester Malerbetrieb, 125 Jahre, Jubiläum 2026">
+<defs><path id="v2-arc" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs>
+<circle cx="100" cy="100" r="97" fill="#fbfaf6" stroke="#154e33" stroke-width="3"/>
+<circle cx="100" cy="100" r="62" fill="none" stroke="#154e33" stroke-width="1.2"/>
+<text font-size="17" font-weight="700" textLength="486" lengthAdjust="spacing" fill="#154e33" style="font-family:var(--seal-font,inherit)"><textPath href="#v2-arc" startOffset="0" textLength="486" lengthAdjust="spacing">ESSENS ÄLTESTER MALERBETRIEB · SEIT 1901 ·</textPath></text>
+<text x="100" y="119" text-anchor="middle" font-size="66" font-weight="700" fill="#9f0819" style="font-family:var(--seal-font,inherit)">125</text>
+<text x="100" y="140" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="5" fill="#154e33" style="font-family:var(--seal-font,inherit)">JAHRE</text>
+<text x="100" y="159" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.6" fill="#154e33" style="font-family:var(--seal-font,inherit)">JUBILÄUM 2026</text>
+</svg>
+</div></header>
+<main><div class="wrap">
+<section class="hero">
+ <div>
+  <p class="kick fade">Seit 1901 · Essen</p>
+  <h1 class="fade d2">Essens ältester <em>Malerbetrieb.</em></h1>
+  <p class="lead fade d3">Seit mehr als hundert Jahren streichen wir das Ruhrgebiet. 2026 feiern wir 125 Jahre.</p>
+  <div class="cta fade d3"><a class="btn" href="#k">Angebot anfragen</a><a class="tel" href="tel:+492012102200">0201 210 200</a></div>
+ </div>
+ <figure class="pic fade d2"><img src="../assets/img/team.jpg" width="1772" height="1181" alt="Das Team von Malerbetrieb Zinn in der Werkstatt"></figure>
+</section>
+<section class="list" id="l" aria-label="Leistungen">
+ <div><span>01</span><b>Maler- und Lackierarbeiten</b></div>
+ <div><span>02</span><b>Fassadenrenovierung</b></div>
+ <div><span>03</span><b>Putz- und Spachteltechniken</b></div>
+ <div><span>04</span><b>Bodenverlegearbeiten</b></div>
+</section>
+<p class="end">Malerbetrieb Zinn · Auf der Litten 137 · 45139 Essen · Konzeptvorschau V2, keine fertige Seite.</p>
+</div></main></body></html>
