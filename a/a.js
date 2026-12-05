@@ -11,6 +11,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 vids.forEach(v=>{if(reduce){v.removeAttribute('autoplay');v.pause&&v.pause()}else io.observe(v)});
 const onScroll=()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);if(bar)bar.style.setProperty('--p',(p*100).toFixed(1)+'%')};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+// Vorher/Nachher-Regler (auch ohne Animation bedienbar)
+$$('.cmp').forEach(c=>{const r=$('input',c);const set=v=>c.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));
+  if(!reduce&&window.gsap){const o={v:88};c._st=o;gsap.to(o,{v:50,duration:1.4,ease:'power3.inOut',onUpdate:()=>{set(o.v.toFixed(1));r.value=o.v},scrollTrigger:{trigger:c,start:'top 75%'}})}});
 if(reduce||!window.gsap||!window.ScrollTrigger){$$('.chl li,.steps li').forEach(l=>l.classList.add('on'));$$('.ba-lab .l2').forEach(l=>l.classList.add('on'));return}
 gsap.registerPlugin(ScrollTrigger);
 // Kapitelzähler
@@ -21,7 +24,9 @@ $$('.stage>.zoom').forEach(m=>gsap.fromTo(m,{scale:1},{scale:1.08,ease:'none',sc
 $$('.scene.hand').forEach(sc=>{
   const beats=$$('.beat',sc),li=$$('.chlist li',sc);li.forEach(l=>l.classList.toggle('on',l.dataset.n==='02'));
   const tl=gsap.timeline({scrollTrigger:{trigger:sc,start:'top top',end:'+=220%',pin:true,scrub:.6}});
-  tl.fromTo($('.stage>.m',sc),{scale:1.06},{scale:1,ease:'none',duration:3},0);
+  const lay=$$('.seq>.layer',sc);
+  if(lay.length){lay.forEach((l,i)=>{const m=$('.m',l);tl.fromTo(m,{scale:1.12,xPercent:i%2?-2:2},{scale:1,xPercent:0,ease:'none',duration:1.35},Math.max(0,i-.2));if(i)tl.fromTo(l,{autoAlpha:0},{autoAlpha:1,duration:.4},i-.05)})}
+  else tl.fromTo($('.stage>.m',sc),{scale:1.06},{scale:1,ease:'none',duration:3},0);
   beats.forEach((b,i)=>{if(i){tl.fromTo(b,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.35},i);tl.to(beats[i-1],{autoAlpha:0,y:-24,duration:.35},i)}});
 });
 // Vorher/Nachher (Startseite und Zeitraffer auf Unterseiten)
@@ -45,6 +50,7 @@ $$('.scene.refs').forEach(sc=>{
   const dist=()=>Math.max(0,hz.scrollWidth-innerWidth);
   gsap.to(hz,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:sc,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.5,invalidateOnRefresh:true,onUpdate:s=>bar.firstChild.style.width=(s.progress*100)+'%'}});
 });
+$$('.gwab .steps li').forEach(li=>ScrollTrigger.create({trigger:li,start:'top 85%',onEnter:()=>li.classList.add('on')}));
 // Chronik
 $$('.chl li').forEach(li=>ScrollTrigger.create({trigger:li,start:'top 70%',onEnter:()=>li.classList.add('on'),onLeaveBack:()=>li.classList.remove('on')}));
 // sanftes Einblenden

@@ -104,7 +104,7 @@ h2{font-size:clamp(36px,5vw,76px)}
 a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 @media (max-width:760px){
  .top{padding:18px 20px}.top nav{gap:12px}.top nav a{font-size:9.5px;letter-spacing:.12em}.wm{font-size:18px}
- .top nav a:first-child,.top nav a:nth-child(4){display:none}
+ .top nav a:nth-child(4){display:none}.top nav{gap:10px}
  .scrim.l,.ba .scrim{background:linear-gradient(0deg,rgba(14,14,15,.86) 0%,rgba(14,14,15,.55) 45%,rgba(14,14,15,.1) 75%)}
  .ov{top:auto;bottom:70px;transform:none;width:auto;right:20px}
  .chlist{display:none}
@@ -167,7 +167,6 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
  .leist,.rating,.cert,.jobs,.tiles2{grid-template-columns:1fr}
  .leist .lh{position:static}
  .gal{grid-template-columns:1fr}.gal figure,.gal .g0,.gal .g1,.gal .g2{grid-column:auto;margin-top:0}
- .top nav a:first-child{display:none}
  .logo-band{margin-bottom:28px}
 }
 
@@ -186,3 +185,35 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 .team h2{font-size:clamp(44px,6.2vw,92px)}
 @media (max-width:760px){.band3 .tiles{grid-template-columns:repeat(3,1fr)}.band3 figcaption{font-size:9px;letter-spacing:.08em}}
 .thero3 h1{font-size:clamp(34px,3.4vw,54px);white-space:nowrap}@media (max-width:760px){.thero3 h1{white-space:normal}}
+
+/* Runde 4: Bildfolge Handarbeit */
+.seq>.layer{position:absolute;inset:0;overflow:hidden}.seq>.layer .m{width:100%;height:100%;object-fit:cover}
+/* Gewerke-Liste verlinkt */
+.leist .gl{display:block}.leist .gl h3 span{color:var(--red);transition:transform .3s var(--ease);display:inline-block}.leist .gl:hover h3 span{transform:translateX(6px)}
+/* Vorher/Nachher-Regler */
+.cmp{position:relative;overflow:hidden;aspect-ratio:16/9;background:#111;touch-action:pan-y;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .cn2{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p))}
+.cmp .ch{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--paper);pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.4)}
+.cmp .ch::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--red);border:2px solid var(--paper)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible+.ki,.cmp:focus-within{outline:2px solid var(--red);outline-offset:3px}
+.cmp .cl,.cmp .cr{position:absolute;top:18px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;background:rgba(27,27,28,.72);padding:8px 10px;pointer-events:none}
+.cmp .cl{left:18px}.cmp .cr{right:18px}
+.cmp .ki{top:auto;bottom:14px;right:14px;left:auto;position:absolute}
+.werk{display:grid;grid-template-columns:minmax(240px,1fr) 2.3fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(56px,9vh,110px) clamp(20px,5vw,80px);border-top:1px solid rgba(241,238,232,.08)}
+.werk h2{font:400 clamp(30px,3.4vw,52px)/1.05 var(--ser);margin:14px 0}
+.werk.solo{grid-template-columns:1fr 3fr}
+.gidx{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}
+.gidx a{font:400 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase}.gidx b{color:var(--red);margin-right:8px;font-weight:500}
+.gw2{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(28px,5vw,90px);padding:clamp(64px,10vh,120px) clamp(20px,5vw,80px)}
+.gw2 .lead{font:400 clamp(22px,2.2vw,32px)/1.35 var(--ser);margin:16px 0}
+.wf{list-style:none;margin-top:16px}.wf li{padding:14px 0;border-bottom:1px solid rgba(241,238,232,.12);font-size:17px}.wf li::before{content:"";display:inline-block;width:18px;height:1px;background:var(--red);vertical-align:middle;margin-right:14px}
+.gwab{padding:clamp(40px,7vh,90px) clamp(20px,5vw,80px)}
+.steps.big{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:22px}
+.steps.big li{opacity:.35;transition:opacity .6s}.steps.big li.on{opacity:1}
+.steps.big strong{display:block;font:400 26px/1.1 var(--ser);margin:10px 0 8px}
+.band .tiles a{display:block}
+@media (max-width:860px){.werk,.werk.solo,.gw2{grid-template-columns:1fr}.steps.big{grid-template-columns:1fr 1fr}.cmp{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){.steps.big li{opacity:1}}
+.steps.big li{display:block}
