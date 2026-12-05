@@ -1,0 +1,125 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Malerbetrieb Zinn · V4 Kino</title>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(../assets/fonts/instrument-it.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(../assets/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--k:#0b0a09;--bone:#efe9df;--red:#9F0819;--dim:#8d857a;--eo:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--k);color:var(--bone);font-family:"Hanken Grotesk",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",serif;font-weight:400}
+/* Navigation */
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(20px,3.4vw,52px);mix-blend-mode:normal}
+.wm{font-family:"Instrument Serif";font-style:italic;font-size:34px;letter-spacing:.01em}
+.wm span{font-family:"Hanken Grotesk";font-style:normal;font-size:11px;letter-spacing:.32em;text-transform:uppercase;margin-left:12px;color:var(--dim);vertical-align:middle}
+.menu{display:flex;gap:12px;align-items:center}
+.pill{border:1px solid rgba(239,233,223,.45);border-radius:999px;padding:11px 20px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(6px);background:rgba(11,10,9,.25);transition:background .2s,transform .16s var(--eo)}
+.pill:active{transform:scale(.97)}
+.pill.r{background:var(--red);border-color:var(--red)}
+@media (hover:hover) and (pointer:fine){.pill:hover{background:var(--bone);color:var(--k)}}
+.seal{position:fixed;left:clamp(16px,3vw,44px);bottom:clamp(16px,3vw,40px);z-index:30;width:132px;height:132px}
+/* Hero */
+.hero{position:relative;height:100svh;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,0) 30%,rgba(11,10,9,.15) 55%,rgba(11,10,9,.9) 100%)}
+.bar{position:absolute;left:0;right:0;height:4.5vh;background:var(--k);z-index:2}.bar.t{top:0}.bar.b{bottom:0}
+.hero h1{position:absolute;z-index:3;left:clamp(20px,3.4vw,52px);right:clamp(20px,3.4vw,52px);bottom:9vh;font-family:"Instrument Serif";font-weight:400;font-size:clamp(84px,15vw,232px);line-height:.86;letter-spacing:-.025em;padding-left:clamp(150px,13vw,200px)}
+.hero h1 i{color:#ff5a6a}
+.hero .sub{position:absolute;z-index:3;right:clamp(20px,3.4vw,52px);bottom:calc(9vh + 18px);font-size:13px;letter-spacing:.28em;text-transform:uppercase;text-align:right;color:var(--bone);opacity:.85}
+/* Szene 2: Rotfläche */
+.s2{position:relative;height:100svh;overflow:hidden;background:var(--k)}
+.plane{position:absolute;inset:0;background:var(--red);transform-origin:bottom}
+.big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.big .n{font-family:"Instrument Serif";font-size:clamp(200px,36vw,520px);line-height:.8;letter-spacing:-.04em}
+.big .l{font-family:"Instrument Serif";font-style:italic;font-size:clamp(34px,4.4vw,64px);margin-top:12px}
+.big .m{font-size:13px;letter-spacing:.34em;text-transform:uppercase;margin-top:26px;opacity:.8}
+/* Szene 3: Filmstreifen */
+.s3{position:relative;height:100svh;overflow:hidden}
+.track{display:flex;height:100%;width:max-content;align-items:center;gap:6vw;padding:0 8vw}
+.panel{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:3vw;height:66vh}
+.panel .y{font-family:"Instrument Serif";font-size:clamp(110px,14vw,220px);line-height:.8;letter-spacing:-.03em}
+.panel .y small{display:block;font-family:"Hanken Grotesk";font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-top:22px;line-height:1.5;max-width:22ch}
+.panel img{height:66vh;width:auto;aspect-ratio:4/3;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.panel.red .y{color:#ff5a6a}
+.film{position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(239,233,223,.16) 18px 30px)}.film.t{top:5vh}.film.b{bottom:5vh}
+/* Szene 4: Leistungen */
+.s4{position:relative;min-height:100svh;display:grid;grid-template-columns:7fr 5fr;align-items:center;gap:4vw;padding:12vh clamp(20px,3.4vw,52px) 12vh clamp(170px,14vw,220px)}
+.s4 ol{list-style:none;counter-reset:l}
+.s4 li{font-family:"Instrument Serif";font-size:clamp(44px,5.6vw,92px);line-height:1.02;letter-spacing:-.015em;color:#5c5650;border-bottom:1px solid #2a2724;padding:.14em 0;cursor:default;transition:color .25s var(--eo)}
+.s4 li.on{color:var(--bone)}
+.s4 li.on::after{content:" →";color:#ff5a6a;font-size:.6em}
+.s4 figure{position:relative;aspect-ratio:4/3;overflow:hidden}
+.s4 figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--eo)}
+.s4 figure img.on{opacity:1}
+.foot{padding:40px clamp(20px,3.4vw,52px) 60px clamp(170px,14vw,220px);color:var(--dim);font-size:13px;letter-spacing:.06em}
+@media (max-width:820px){
+ .top{padding:16px 18px}.wm{font-size:28px}.wm span{display:none}.pill{padding:9px 14px;font-size:11px}.pill.tel{display:none}
+ .seal{width:92px;height:92px;left:14px;bottom:14px}
+ .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding:150px 0 130px}
+ .hero img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1772/1181;transform:none!important}
+ .hero::after,.bar{display:none}
+ .hero h1{position:relative;left:auto;right:auto;bottom:auto;padding:0 18px;margin-top:-.42em;font-size:clamp(76px,24vw,120px)}
+ .hero .sub{position:relative;left:auto;right:auto;bottom:auto;text-align:left;padding:18px 18px 0;font-size:11px}
+ .panel{grid-template-columns:1fr;height:auto;gap:16px}.panel img{height:auto;width:82vw}.track{gap:12vw}
+ .panel .y{font-size:96px}
+ .s4{grid-template-columns:1fr;padding:14vh 18px 16vh}.s4 li{font-size:clamp(34px,10vw,48px)}.foot{padding:30px 18px 130px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="top">
+ <a class="wm" href="#">Zinn<span>Malerbetrieb · Essen</span></a>
+ <nav class="menu"><a class="pill tel" href="tel:+492012102200">0201 210 200</a><a class="pill r" href="#s4">Menü</a></nav>
+</header>
+<svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Essens ältester Malerbetrieb, 125 Jahre, Jubiläum 2026">
+ <defs><path id="v4a" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+ <circle cx="100" cy="100" r="98" fill="#9F0819"/><circle cx="100" cy="100" r="62" fill="none" stroke="#efe9df" stroke-width="1"/>
+ <text fill="#efe9df" font-family="Hanken Grotesk" font-size="15" font-weight="600" letter-spacing="1"><textPath href="#v4a" textLength="486" lengthAdjust="spacing">ESSENS ÄLTESTER MALERBETRIEB · JUBILÄUM 2026 ·</textPath></text>
+ <text x="100" y="120" text-anchor="middle" fill="#efe9df" font-family="Instrument Serif" font-size="74">125</text>
+ <text x="100" y="146" text-anchor="middle" fill="#efe9df" font-family="Instrument Serif" font-style="italic" font-size="22">Jahre</text>
+</svg>
+<main>
+<section class="hero" id="hero">
+ <img src="../assets/img/hd-bus.jpg" width="1772" height="1181" alt="Malerbetrieb Zinn: Transporter und Gerüst an einer Fassade">
+ <div class="bar t"></div><div class="bar b"></div>
+ <h1>Seit <i>1901.</i></h1>
+ <p class="sub">Essens ältester<br>Malerbetrieb</p>
+</section>
+<section class="s2" id="s2">
+ <div class="plane"></div>
+ <div class="big"><div class="n">125</div><div class="l">Jahre Zinn</div><div class="m">1901 · Essen · 2026</div></div>
+</section>
+<section class="s3" id="s3">
+ <div class="film t"></div><div class="film b"></div>
+ <div class="track">
+  <div class="panel"><div class="y">1901<small>August Zinn gründet den Betrieb</small></div><img src="../assets/img/hd-giebel.jpg" alt=""></div>
+  <div class="panel"><div class="y">1938<small>Alexander Zinn übernimmt</small></div><img src="../assets/img/hd-fassade-b.jpg" alt=""></div>
+  <div class="panel"><div class="y">1970<small>Manfred Alexander Zinn</small></div><img src="../assets/img/hd-stuck.jpg" alt=""></div>
+  <div class="panel"><div class="y">1994<small>Jörg Zinn</small></div><img src="../assets/img/hd-fassade-c.jpg" alt=""></div>
+  <div class="panel"><div class="y">2005<small>Tanja Zinn</small></div><img src="../assets/img/hd-erker.jpg" alt=""></div>
+  <div class="panel red"><div class="y">2025<small>Jordan Alexander Zinn, fünfte Generation</small></div><img src="../assets/img/hd-team.jpg" alt=""></div>
+ </div>
+</section>
+<section class="s4" id="s4">
+ <ol id="svc"><li class="on" data-i="0">Maler- &amp; Lackierarbeiten</li><li data-i="1">Fassadenrenovierung</li><li data-i="2">Putz- &amp; Spachteltechniken</li><li data-i="3">Bodenverlegearbeiten</li></ol>
+ <figure><img class="on" src="../assets/img/hd-rolle.jpg" alt=""><img src="../assets/img/hd-fassade-a.jpg" alt=""><img src="../assets/img/hd-stuck.jpg" alt=""><img src="../assets/img/hd-hemd.jpg" alt=""></figure>
+</section>
+<p class="foot">Auf der Litten 137 · 45139 Essen · Konzeptvorschau V4, keine fertige Seite.</p>
+</main>
+<script src="../assets/vendor/gsap.min.js"></script><script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+ var lis=[].slice.call(document.querySelectorAll('#svc li')),ims=[].slice.call(document.querySelectorAll('.s4 figure img'));
+ function pick(i){lis.forEach(function(l,k){l.classList.toggle('on',k===i)});ims.forEach(function(m,k){m.classList.toggle('on',k===i)})}
+ lis.forEach(function(l,i){l.addEventListener('mouseenter',function(){pick(i)});l.addEventListener('click',function(){pick(i)})});
+ if(!window.gsap||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.hero h1',{yPercent:30,opacity:0,duration:1.2,ease:'power3.out',delay:.1});
+ if(innerWidth>820)gsap.to('.hero img',{scale:1.12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ var t2=gsap.timeline({scrollTrigger:{trigger:'#s2',start:'top top',end:'+=120%',scrub:true,pin:true}});
+ t2.fromTo('.plane',{scaleY:0},{scaleY:1,ease:'none',duration:1}).fromTo('.big',{opacity:0,y:60},{opacity:1,y:0,ease:'none',duration:.6},.55);
+ var tr=document.querySelector('.track');
+ gsap.to(tr,{x:function(){return -(tr.scrollWidth-innerWidth)},ease:'none',scrollTrigger:{trigger:'#s3',start:'top top',end:function(){return '+='+(tr.scrollWidth-innerWidth)},scrub:true,pin:true,invalidateOnRefresh:true}});
+ ScrollTrigger.create({trigger:'#s4',start:'top 60%',end:'bottom 40%',onUpdate:function(s){pick(Math.min(3,Math.floor(s.progress*4)))}});
+})();
+</script></body></html>
