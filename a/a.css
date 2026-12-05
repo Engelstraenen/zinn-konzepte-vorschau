@@ -219,8 +219,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 .steps.big li{display:block}
 
 /* Runde 5: Bildmarke, Techniken-Auswahl, Startbild */
-.wm{display:inline-flex;align-items:center;gap:14px}.wm .zm{height:50px;width:auto;display:block}
-.foot .wm{display:flex}
+
 .scene.hero .stage>.m{object-position:50% 50%}
 .tq-h{padding:clamp(120px,18vh,180px) clamp(20px,5vw,80px) 30px;max-width:1100px}
 .tq-h h1{font:400 clamp(40px,5.4vw,84px)/1.02 var(--ser);margin:16px 0 18px}
@@ -245,5 +244,12 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 .btn:hover{background:#b80b1f}
 .tq .src{margin-top:34px}
 @media (max-width:860px){.tq-p{grid-template-columns:1fr}.tq-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tq-tabs button{flex:0 0 auto}
- .wm .zm{height:36px}.wm{gap:10px}
+
  .scene.hero .stage>.m{object-position:40% 50%}}
+
+/* Wortmarke mit Z-Klammer (oberes und unteres Z-Teil aus dem Zinn-Logo) */
+.top .wm{position:relative;display:inline-block;padding:11px 13px 11px 20px}
+.top .wm span{display:block;line-height:1}
+.top .wm svg{position:absolute;display:block;width:17px;height:22px}
+.top .wm .zo{top:0;right:0}.top .wm .zu{bottom:0;left:0}
+@media (max-width:860px){.top .wm{padding:9px 11px 9px 16px}.top .wm svg{width:13px;height:17px}}
