@@ -19,6 +19,35 @@ $$('.tq').forEach(w=>{const tabs=$$('[role=tab]',w),ps=$$('[role=tabpanel]',w);
   const sel=(i,f)=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});ps.forEach((p,k)=>p.hidden=k!==i);if(f)tabs[i].focus();const id=tabs[i].id.slice(4);history.replaceState(null,'','#'+id)};
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(i));t.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(n){e.preventDefault();sel((i+n+tabs.length)%tabs.length,true)}})});
   const h=location.hash.slice(1),hi=tabs.findIndex(t=>t.id==='tab-'+h);sel(hi>=0?hi:0)});
+// Kontaktformular: Prüfung im Browser. Vorschau ohne Versand; Livebetrieb: data-endpoint am <form> setzen (POST, FormData).
+$$('form.kf').forEach(f=>{const wrap=f.parentElement,ok=$('.kf-ok',wrap),err=$('.kf-err',f),q=new URLSearchParams(location.search);
+  const anl=$('[name=anliegen]',f),msg=$('[name=nachricht]',f),foto=$('[name=fotos]',f);
+  if(q.get('anliegen')&&$(`option[value="${CSS.escape(q.get('anliegen'))}"]`,anl))anl.value=q.get('anliegen');
+  const ob=(q.get('oberflaeche')||'').slice(0,80);if(ob)msg.value='Anfrage zur Oberfläche: '+ob+'\n\n';
+  const rules={name:v=>v.trim().length>=2||'Bitte geben Sie Ihren Namen an.',
+    email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||(v.trim()?'Bitte prüfen Sie die E-Mail-Adresse.':'Bitte geben Sie Ihre E-Mail-Adresse an.'),
+    telefon:v=>!v.trim()||/^[+()\d\s\/-]{6,}$/.test(v.trim())||'Bitte nur Ziffern, Leerzeichen, +, / oder -.',
+    nachricht:v=>v.trim().length>=10||'Bitte beschreiben Sie Ihr Anliegen in ein paar Worten.',
+    fotos:(v,el)=>{const fs=[...el.files];if(fs.length>5)return'Bitte höchstens 5 Bilder auswählen.';if(fs.some(x=>!x.type.startsWith('image/')))return'Bitte nur Bilddateien auswählen.';if(fs.some(x=>x.size>10*1024*1024))return'Ein Bild ist größer als 10 MB.';return true},
+    einwilligung:(v,el)=>el.checked||'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.'};
+  const fn=$('.kf-fname',f),setFn=()=>{const n=foto.files.length;fn.textContent=n?(n===1?foto.files[0].name:n+' Bilder ausgewählt'):'Keine Datei ausgewählt'};foto.addEventListener('change',setFn);
+  const check=el=>{const r=rules[el.name];if(!r)return true;const res=r(el.value,el),e=$('#'+el.getAttribute('aria-describedby').split(' ').pop(),f);const bad=res!==true;
+    el.setAttribute('aria-invalid',bad);el.closest('.kf-f').classList.toggle('bad',bad);if(e)e.textContent=bad?res:'';return!bad};
+  $$('input,textarea',f).forEach(el=>{if(!rules[el.name])return;el.addEventListener('blur',()=>{if(el.value||el.type==='checkbox'&&el.closest('.bad'))check(el)});
+    el.addEventListener(el.type==='checkbox'||el.type==='file'?'change':'input',()=>{if(el.closest('.bad')||el.type==='file')check(el)})});
+  f.addEventListener('submit',async ev=>{ev.preventDefault();if($('[name=website]',f).value)return;
+    const els=$$('input,textarea',f).filter(el=>rules[el.name]),bad=els.filter(el=>!check(el));
+    if(bad.length){err.textContent=bad.length===1?'Bitte prüfen Sie das markierte Feld.':`Bitte prüfen Sie die ${bad.length} markierten Felder.`;err.hidden=false;bad[0].focus();return}
+    err.hidden=true;const btn=$('.kf-send',f),ep=f.dataset.endpoint;
+    if(ep){btn.disabled=true;btn.textContent='Wird gesendet …';
+      try{const r=await fetch(ep,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0}
+      catch(e){btn.disabled=false;btn.textContent='Anfrage senden';err.textContent='Senden hat nicht geklappt. Bitte rufen Sie uns an: 0201 210 200.';err.hidden=false;err.focus();return}}
+    // Hook für Conversion-Messung: feuert erst nach erfolgreichem Absenden, ohne personenbezogene Daten. In der Vorschau hört niemand zu, kein Tracking aktiv.
+    const id=(crypto.randomUUID&&crypto.randomUUID())||String(Date.now());
+    document.dispatchEvent(new CustomEvent('kontakt_anfrage',{detail:{event_id:id,anliegen:anl.value,vorschau:!ep}}));
+    if(typeof window.zinnTrack==='function')window.zinnTrack('kontakt_anfrage',{event_id:id,anliegen:anl.value});
+    f.reset();setFn();$$('.bad',f).forEach(x=>x.classList.remove('bad'));btn.disabled=false;btn.textContent='Anfrage senden';f.hidden=true;ok.hidden=false;ok.focus()});
+  $('.kf-again',wrap).addEventListener('click',()=>{ok.hidden=true;f.hidden=false;$('[name=name]',f).focus()})});
 if(reduce||!window.gsap||!window.ScrollTrigger){$$('.chl li,.steps li').forEach(l=>l.classList.add('on'));$$('.ba-lab .l2').forEach(l=>l.classList.add('on'));return}
 gsap.registerPlugin(ScrollTrigger);
 // Kapitelzähler

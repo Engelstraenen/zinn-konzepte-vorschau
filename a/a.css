@@ -253,3 +253,47 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 .top .wm svg{position:absolute;display:block;width:17px;height:22px}
 .top .wm .zo{top:0;right:0}.top .wm .zu{bottom:0;left:0}
 @media (max-width:860px){.top .wm{padding:9px 11px 9px 16px}.top .wm svg{width:13px;height:17px}}
+/* Kontaktformular */
+.kf-sec{min-height:0}
+.kf-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,100px);margin-top:44px;align-items:start}
+.kf-wrap{max-width:760px}
+.kf-pflicht{font-size:13px;color:var(--mute);margin-bottom:18px}
+.kf-row{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.kf-f{margin-bottom:22px}
+.kf label{display:block;font:400 11px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.kf label span{letter-spacing:.04em;text-transform:none;font-size:12px}
+.kf input[type=text],.kf input[type=email],.kf input[type=tel],.kf select,.kf textarea{width:100%;font:300 17px/1.4 var(--sans);color:var(--paper);background:rgba(241,238,232,.04);border:0;border-bottom:1px solid rgba(241,238,232,.35);border-radius:0;padding:12px 12px;min-height:48px;-webkit-appearance:none;appearance:none}
+.kf select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.kf select option{background:var(--ink2);color:var(--paper)}
+.kf textarea{resize:vertical;min-height:140px}
+.kf-file{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.kf-file input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.kf .kf-fbtn{display:inline-block;margin:0;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);border:1px solid rgba(241,238,232,.45);padding:15px 16px;cursor:pointer}
+.kf .kf-fbtn:hover{border-color:var(--paper)}
+.kf-file input:focus-visible+.kf-fbtn{outline:2px solid #f1eee8;outline-offset:3px}
+.kf-fname{font-size:14px;color:#dcd8d0;overflow-wrap:anywhere}
+.kf :focus-visible,.kf-ok :focus-visible{outline:2px solid #f1eee8;outline-offset:3px}
+.kf input:focus,.kf select:focus,.kf textarea:focus{border-bottom-color:var(--paper);background:rgba(241,238,232,.07)}
+.kf-f.bad input,.kf-f.bad textarea{border-bottom:2px solid #e0485a}
+.kf-e{font-size:13px;color:#ff8a96;margin-top:6px;min-height:0}
+.kf-e:empty{display:none}
+.kf-err{border-left:2px solid var(--red);padding:10px 14px;margin-bottom:22px;background:rgba(159,8,25,.12);font-size:15px}
+.kf-ck{display:grid;grid-template-columns:24px 1fr;gap:0 14px;align-items:start}
+.kf-ck input{width:22px;height:22px;margin-top:1px;accent-color:#154E33}
+.kf-ck label{font:300 15px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:#dcd8d0;margin:0}
+.kf-ck label a{border-bottom:1px solid var(--red)}
+.kf-ck .kf-e{grid-column:2}
+.kf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kf-send{border:0;cursor:pointer;min-height:48px;padding:16px 26px;margin-top:6px}
+.kf-send:disabled{opacity:.6;cursor:wait}
+.kf-note{margin-top:16px;font-size:13px;color:var(--mute)}
+.kf-ok{padding:32px 0}.kf-ok h3{font:400 clamp(28px,3vw,40px)/1.15 var(--ser);margin-bottom:14px}.kf-ok p{color:#dcd8d0;max-width:48ch}.kf-ok a{border-bottom:1px solid var(--red)}
+.kf-again{margin-top:22px;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:none;border:1px solid rgba(241,238,232,.45);padding:14px 18px;cursor:pointer}
+.kf-side{border-top:1px solid rgba(241,238,232,.14);padding-top:22px}
+.kf-side a{display:block;width:max-content;max-width:100%;font:400 clamp(20px,1.8vw,26px)/1.2 var(--ser);border-bottom:1px solid var(--red);padding-bottom:4px;margin-bottom:16px;overflow-wrap:anywhere}
+.kf-side p{color:#dcd8d0;font-size:15px;margin-top:14px}
+.kf-cta{margin-top:30px}
+.kontakt-page .kf-grid+dl{margin-top:30px}
+@media (max-width:860px){.kf-grid,.kf-row{grid-template-columns:1fr}.kf-side{order:-1}}
+.kf-wrap,#kontakt,.kf input,.kf textarea,.kf select,.kf-err,.kf-ok{scroll-margin-top:110px}
+.kf-ok:focus,.kf-err:focus{outline:none}
